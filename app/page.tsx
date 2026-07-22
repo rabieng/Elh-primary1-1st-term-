@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { BigButton } from '@/components/ui/BigButton';
 
 export default function OnboardingPage() {
-  const router = Router();
+  const router = useRouter();
   const [selectedHero, setSelectedHero] = useState<'adam' | 'leo'>('adam');
 
   const handleStart = () => {

@@ -8,10 +8,17 @@
     "start": "next start"
   },
   "dependencies": {
+    "@vercel/speed-insights": "^2.0.0",
+    "firebase": "latest",
     "next": "latest",
     "react": "latest",
     "react-dom": "latest",
-    "firebase": "latest",
     "tailwindcss": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "7.0.2"
   }
 }

@@ -1,0 +1,20 @@
+elh-primary1/
+├── app/
+│   ├── layout.tsx                # Layout الأساسي محاطاً بمحرك الصوتيات والألوان
+│   ├── page.tsx                  # شاشة الدخول البصري (Visual Onboarding)
+│   ├── map/
+│   │   └── page.tsx              # خريطة العالم التفاعلية (ELH World Map)
+│   └── globals.css               # الأنماط العامة والأنيميشن الناعم (Bounce & Juicy)
+├── components/
+│   ├── ui/
+│   │   ├── BigButton.tsx         # الأزرار الضخمة للتفاعل بلمس الأصابع
+│   │   ├── TopHUD.tsx            # الشريط العلوي (النجوم، العملات، الشارات)
+│   │   └── CardAvatar.tsx        # بطاقات اختيار الأفتار (Adam / Leo)
+│   ├── ai/
+│   │   └── FloatingJoe.tsx       # المساعد الذكي العائم Joe
+│   └── audio/
+│       └── SoundEffectsEngine.ts # محرك المؤثرات الصوتية (SFX)
+├── lib/
+│   ├── firebase.ts               # تهيئة الاتصال بـ Firebase
+│   └── analytics.ts              # ربط Google Analytics المعرف G-ZW1R9FL0JQ
+└── tailwind.config.js            # ثيم الألوان المبهجة والمساحات الضخمة

@@ -1,53 +1,39 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import { useRouter } from 'next/navigation';
-import { BigButton } from '@/components/ui/BigButton';
 
-export default function OnboardingPage() {
-  const router = Router();
-  const [selectedHero, setSelectedHero] = useState<'adam' | 'leo'>('adam');
-
-  const handleStart = () => {
-    // الانتقال لخريطة العالم المباشرة
-    router.push('/map');
-  };
+export default function WorldMapPage() {
+  const router = useRouter();
 
   return (
-    <main className="min-h-screen bg-elh-bg flex flex-col items-center justify-center p-6 text-center select-none">
-      <h1 className="text-4xl md:text-5xl font-black text-lh-sky mb-6 drop-shadow-md">
-        ✨ Welcome to ELH World! ✨
-      </h1>
-
-      {/* اختيار الأفتار */}
-      <div className="flex gap-6 mb-8">
-        {/* Adam */}
-        <div 
-          onClick={() => setSelectedHero('adam')}
-          className={`p-4 rounded-child border-8 cursor-pointer transition-all ${
-            selectedHero === 'adam' ? 'border-elh-orange bg-white scale-105 shadow-2xl' : 'border-transparent opacity-70'
-          }`}
-        >
-          <img src="/images/adam.png" alt="Adam" className="w-36 h-36 object-contain" />
-          <span className="block text-xl font-bold mt-2">Adam 🧑‍🦱</span>
+    <div className="min-h-screen bg-gradient-to-b from-[#3ABEF9] via-sky-200 to-[#E0F4FF] flex flex-col justify-between p-6 select-none">
+      <header className="w-full px-6 py-4 flex justify-between items-center bg-white/80 backdrop-blur-md rounded-2xl shadow-md">
+        <div className="flex items-center gap-2 bg-yellow-100 px-4 py-2 rounded-full border-2 border-yellow-400 font-bold">
+          🌟 120
         </div>
-
-        {/* Leo */}
-        <div 
-          onClick={() => setSelectedHero('leo')}
-          className={`p-4 rounded-child border-8 cursor-pointer transition-all ${
-            selectedHero === 'leo' ? 'border-elh-orange bg-white scale-105 shadow-2xl' : 'border-transparent opacity-70'
-          }`}
-        >
-          <img src="/images/leo.png" alt="Leo" className="w-36 h-36 object-contain" />
-          <span className="block text-xl font-bold mt-2">Leo 🐼</span>
+        <div className="text-xl font-bold text-[#3ABEF9]">ELH WORLD 🌈</div>
+        <div className="flex items-center gap-2 bg-orange-100 px-4 py-2 rounded-full border-2 border-orange-400 font-bold">
+          🪙 450
         </div>
-      </div>
+      </header>
 
-      {/* زر البدء الضخم */}
-      <BigButton onClick={handleStart} color="mint">
-        🚀 START ADVENTURE!
-      </BigButton>
-    </main>
+      <main className="flex-1 flex flex-col items-center justify-center gap-8 my-8">
+        <h2 className="text-3xl font-black text-white drop-shadow-lg bg-[#FF7D29] px-6 py-2 rounded-full border-4 border-white">
+          🗺️ Choose Your Island!
+        </h2>
+
+        <div
+          onClick={() => router.push('/unit/1')}
+          className="w-64 h-64 rounded-3xl p-6 flex flex-col items-center justify-between bg-gradient-to-br from-orange-400 to-yellow-400 border-8 border-white shadow-2xl cursor-pointer hover:scale-105 active:scale-95 transition-all"
+        >
+          <span className="text-6xl">🌴</span>
+          <div className="text-center bg-white/90 px-4 py-2 rounded-2xl w-full">
+            <span className="block font-black text-slate-800 text-lg">Unit 1: Hello!</span>
+            <span className="text-xs font-bold text-[#3ABEF9]">✨ TAP TO PLAY</span>
+          </div>
+        </div>
+      </main>
+    </div>
   );
 }
